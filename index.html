@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jogo da Velha Online</title>
+  <meta name="description" content="Jogue jogo da velha com outra pessoa, cada um no seu celular, com código de sala.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <h1>Jogo da <span>Velha</span></h1>
+      <p>2 pessoas, cada um no seu celular</p>
+    </header>
+
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+
+    <!-- Tela inicial: criar ou entrar -->
+    <section id="tela-inicio" class="cartao">
+      <label class="campo">
+        <span>Seu nome</span>
+        <input id="nome" type="text" maxlength="20" autocomplete="name" placeholder="Ex.: Kris">
+      </label>
+
+      <button id="btn-criar" class="botao principal" type="button">Criar uma sala</button>
+      <p class="dica">Você joga de <strong>X</strong> e recebe um código para mandar para a outra pessoa.</p>
+
+      <div class="separador"><span>ou entre numa sala</span></div>
+
+      <label class="campo">
+        <span>Código da sala</span>
+        <input id="codigo" type="text" maxlength="6" autocomplete="off" autocapitalize="characters"
+               spellcheck="false" placeholder="Ex.: K7P2QX" class="codigo-input">
+      </label>
+      <button id="btn-entrar" class="botao" type="button">Entrar na sala</button>
+      <p class="dica">Quem entra joga de <strong>O</strong>. Sem cadastro, sem senha.</p>
+    </section>
+
+    <!-- Tela do jogo -->
+    <section id="tela-jogo" hidden>
+      <div class="sala-linha">
+        <div>
+          <span class="sala-rotulo">Sala</span>
+          <strong id="sala-codigo" class="sala-codigo">------</strong>
+        </div>
+        <button id="btn-compartilhar" class="botao pequeno" type="button">Convidar</button>
+      </div>
+
+      <div class="placar">
+        <div id="cartao-x" class="jogador">
+          <span class="marca marca-x">X</span>
+          <span id="nome-x" class="jogador-nome">—</span>
+          <span id="pontos-x" class="pontos">0</span>
+        </div>
+        <div class="empates">
+          <span>Empates</span>
+          <strong id="pontos-empates">0</strong>
+          <span id="rodada" class="rodada">Rodada 1</span>
+        </div>
+        <div id="cartao-o" class="jogador">
+          <span class="marca marca-o">O</span>
+          <span id="nome-o" class="jogador-nome">Aguardando…</span>
+          <span id="pontos-o" class="pontos">0</span>
+        </div>
+      </div>
+
+      <p id="status" class="status" aria-live="polite"></p>
+      <p id="conexao" class="conexao" hidden></p>
+
+      <div id="tabuleiro" class="tabuleiro" role="grid" aria-label="Tabuleiro do jogo da velha"></div>
+
+      <div class="acoes">
+        <button id="btn-revanche" class="botao principal" type="button" hidden>Quero revanche</button>
+        <button id="btn-sair" class="botao perigo" type="button">Sair da sala</button>
+      </div>
+    </section>
+
+    <footer class="rodape">Feito para jogar com amigos. A sala some sozinha depois de um dia sem uso.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
